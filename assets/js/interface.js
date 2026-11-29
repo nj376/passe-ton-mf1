@@ -26,6 +26,17 @@
     });
   }
 
+  /* ---------- Mesure d’audience : window.suivi(nom, donnees) ----------
+     Envoie un événement à Umami (balise posée en production seulement, voir baseof.html).
+     Ne fait rien si Umami est absent (site local, « Do Not Track », bloqueur) et ne bloque jamais la page.
+     Données : uniquement des valeurs fixes du site, jamais une saisie du visiteur.
+     Liste des événements : README.md, partie « Mesure d’audience ». */
+  window.suivi = function (nom, donnees) {
+    try {
+      if (window.umami && typeof window.umami.track === "function") window.umami.track(nom, donnees);
+    } catch (e) { /* la mesure ne doit jamais gêner la page */ }
+  };
+
   /* ---------- Fenêtres ---------- */
   function ouvrirFenetre(id) {
     var f = document.getElementById(id);
@@ -33,6 +44,8 @@
     basculerMenu(false);
     if (!f.open) {
       f.showModal();
+      // Fenêtre suivie (attribut data-suivi = nom de l’événement Umami).
+      if (f.getAttribute("data-suivi")) window.suivi(f.getAttribute("data-suivi"));
       // Le lecteur d’écran annonce le titre ; aucun bouton n’est encadré d’office,
       // sauf si la fenêtre désigne elle-même un élément (attribut autofocus).
       if (!f.querySelector("[autofocus]")) f.focus();
@@ -96,6 +109,37 @@
   });
 
   window.Interface = { ouvrirFenetre: ouvrirFenetre, fermerFenetre: fermerFenetre };
+
+  /* Outils de calcul (partials/outils/*.html, racine [data-outil]) : premier calcul valide fait par le visiteur,
+     compté une fois par outil et par visite (le calcul affiché à l’ouverture ne compte pas, ni les valeurs saisies). */
+  var outilsComptes = {};
+  document.addEventListener("input", function (e) {
+    var racine = e.target.closest && e.target.closest("[data-outil]");
+    if (!racine) return;
+    var nom = racine.getAttribute("data-outil");
+    if (outilsComptes[nom]) return;
+    setTimeout(function () {
+      // Zone d’erreur la plus proche du champ (un outil à onglets a une zone par onglet).
+      var n = e.target.parentElement;
+      while (n && n !== racine.parentElement && !n.querySelector("[data-erreur]")) n = n.parentElement;
+      var erreur = n && n.querySelector("[data-erreur]");
+      if (erreur && !erreur.hidden) return;
+      outilsComptes[nom] = true;
+      window.suivi("outil-calcul", { outil: nom });
+    }, 0);
+  });
+  document.addEventListener("click", function (e) {
+    var exemple = e.target.closest && e.target.closest("[data-outil] [data-exemple]");
+    if (exemple) window.suivi("outil-exemple", { outil: exemple.closest("[data-outil]").getAttribute("data-outil") });
+    // Modèles à télécharger des fiches Ressources (shortcode telecharger) : le nom du PDF du site.
+    var pdf = e.target.closest && e.target.closest(".telecharger a[download]");
+    if (pdf) window.suivi("telechargement", { fichier: pdf.getAttribute("href").split("/").pop() });
+  });
+
+  /* Aide repliable en haut de page (partials/aide-page.html) : ouverture comptée. */
+  Array.prototype.forEach.call(document.querySelectorAll("details[data-aide]"), function (d) {
+    d.addEventListener("toggle", function () { if (d.open) window.suivi("aide-ouverte", { page: d.getAttribute("data-aide") }); });
+  });
 
   /* Retour en haut de la page : visible dès que le menu (en-tête) est sorti de l'écran. */
   (function () {

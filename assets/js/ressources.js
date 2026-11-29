@@ -30,6 +30,11 @@
     return cible && panneaux.outils.contains(cible) ? "outils" : "fiches";
   }
 
+  /* Mesure d’audience : bascule Fiches / Outils faite par le visiteur (pas l’ouverture depuis l’adresse). */
+  function suivre(b) {
+    if (b.getAttribute("aria-selected") !== "true" && window.suivi) window.suivi("ressources-onglet", { onglet: b.getAttribute("data-onglet") });
+  }
+
   function choisir(nom, focus) {
     afficher(nom, focus);
     var adresse = nom === "outils" ? "#outils" : location.pathname + location.search;
@@ -37,7 +42,7 @@
   }
 
   onglets.forEach(function (b, i) {
-    b.addEventListener("click", function () { choisir(b.getAttribute("data-onglet"), false); });
+    b.addEventListener("click", function () { suivre(b); choisir(b.getAttribute("data-onglet"), false); });
     b.addEventListener("keydown", function (e) {
       var j = null;
       if (e.key === "ArrowRight") j = (i + 1) % onglets.length;
@@ -46,6 +51,7 @@
       else if (e.key === "End") j = onglets.length - 1;
       if (j === null) return;
       e.preventDefault();
+      suivre(onglets[j]);
       choisir(onglets[j].getAttribute("data-onglet"), true);
     });
   });

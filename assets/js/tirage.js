@@ -101,6 +101,11 @@
     construireGrille();
   }
 
+  /* ---------- Mesure d’audience (window.suivi, interface.js) : valeurs fixes uniquement ---------- */
+  var NOMS_EPREUVE = { prat: "pratique", theo: "théorique", orga: "organisationnelle" };
+  function epreuveSuivie() { return etat.theme ? NOMS_EPREUVE[etat.theme.epreuve] : "aucun thème"; }
+  function suivre(nom, donnees) { if (window.suivi) window.suivi(nom, donnees); }
+
   /* ---------- Affichage du thème ---------- */
   var FORMAT = "Thème d’entraînement";
   var SUITES = {
@@ -289,6 +294,7 @@
   /* ---------- Comparer avec le MFT ---------- */
   function basculerComparaison(valeur) {
     etat.comparer = valeur;
+    if (valeur) suivre("comparaison-mft", { epreuve: epreuveSuivie() });
     var b = $("[data-comparer-mft]");
     b.setAttribute("aria-pressed", valeur ? "true" : "false");
     b.textContent = valeur ? "Masquer le MFT" : "Comparer avec le MFT";
@@ -365,6 +371,7 @@
       tempsEl.textContent = "00:00";
       lancer.hidden = true;
       annonce.textContent = "Temps de préparation écoulé.";
+      suivre("chrono-termine", { epreuve: epreuveSuivie() });
       racine.classList.add("tirage--temps-ecoule");
     }
   }
@@ -376,6 +383,7 @@
       arreter();
       lancer.textContent = "Reprendre";
     } else {
+      if (chrono.reste === DUREE) suivre("chrono-lance", { epreuve: epreuveSuivie() }); // premier départ, pas les reprises
       chrono.fin = Date.now() + chrono.reste;
       chrono.minuterie = setInterval(rafraichir, 250);
       lancer.textContent = "Pause";
@@ -407,6 +415,8 @@
   $("[data-niveau]").addEventListener("change", function (e) { etat.niveau = e.target.value; });
   $("[data-tirer]").addEventListener("click", function () {
     tirer();
+    // Le tirage automatique à l’ouverture de la page n’est pas compté : seulement le bouton.
+    suivre("theme-tire", { epreuve: epreuveSuivie(), niveau: etat.niveau });
     $("[data-theme-titre]").focus({ preventScroll: false });
   });
   $("[data-comparer-mft]").addEventListener("click", function () { basculerComparaison(!etat.comparer); });

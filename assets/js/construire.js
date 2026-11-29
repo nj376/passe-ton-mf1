@@ -56,7 +56,11 @@
     }
     titreAuto = c.competence;
   }
-  choix.addEventListener("change", function () { afficherCompetence(choix.value, false); enregistrer(); });
+  choix.addEventListener("change", function () {
+    afficherCompetence(choix.value, false);
+    enregistrer();
+    if (window.suivi) window.suivi("construire-competence", { competence: choix.value });
+  });
 
   /* ---------- Étapes de la progression ---------- */
   function renumeroter() {
@@ -396,6 +400,7 @@
   }
   window.addEventListener("beforeprint", preparerImpression);
   racine.querySelector("[data-imprimer]").addEventListener("click", function () {
+    if (window.suivi) window.suivi("construire-imprime");
     preparerImpression();
     window.print();
   });
@@ -420,6 +425,7 @@
     return ok;
   }
   racine.querySelector("[data-copier]").addEventListener("click", function () {
+    if (window.suivi) window.suivi("construire-copie");
     var texte = texteComplet();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(texte).then(function () { copieFaite(true); }, function () { copieFaite(copieDeSecours(texte)); });

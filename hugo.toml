@@ -56,6 +56,11 @@ enableRobotsTXT = true
     description = "Sujets de pédagogie MF1 publiés par le comité."
     url = "https://www.cibpl.fr/technique/enseigner/moniteur-federal-1er-degre/sujets-de-pedagogie-mf1/"
     domaine = "cibpl.fr"
+  [[params.ctr]]
+    region = "Sud"
+    description = "Page de téléchargements de la commission technique régionale Sud."
+    url = "https://ctr-ffessm-sud.fr/w/telechargements-1"
+    domaine = "ctr-ffessm-sud.fr"
 
 # Navigation principale, dans l’ordre de la maquette
 [menus]

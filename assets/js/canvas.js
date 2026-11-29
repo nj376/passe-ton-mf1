@@ -933,7 +933,7 @@
       case "cartes": if (travail.classList.contains("palette-ouverte")) fermerPalette(); else ouvrirPalette(); break;
       case "relier": if (sel) commencerRelier(sel.u); break;
       case "details": details.classList.add("est-complet"); break;
-      case "png": telechargerPng(); break;
+      case "png": telechargerPng(); if (window.suivi) window.suivi("canvas-export", { format: "PNG" }); break;
       case "pdf": $("[data-fenetre-imprimer]").showModal(); break;
     }
   });
@@ -1672,6 +1672,7 @@
   $("[data-fenetre-imprimer] [data-confirmer]").addEventListener("click", function () {
     var format = ($("[name=\"cv-format\"]:checked") || {}).value || "A4";
     $("[data-fenetre-imprimer]").close();
+    if (window.suivi) window.suivi("canvas-export", { format: "PDF" });
     imprimer(format);
   });
   function imprimer(format) {

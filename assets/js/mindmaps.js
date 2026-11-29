@@ -18,6 +18,7 @@
   var astuce = $("[data-astuce]"), mini = $("[data-mini]"), miniCarte = $("[data-mini-carte]");
   var miniImage = $("[data-mini-image]"), miniCadre = $("[data-mini-cadre]");
   var telecharger = $("[data-telecharger]"), signaler = $("[data-signaler]");
+  telecharger.addEventListener("click", function () { if (window.suivi) window.suivi("mindmap-png", { niveau: niveau.id, carte: carte.id }); });
   var boutonPlein = $('[data-action="plein"]');
 
   var ZOOM_MAX = 3, MARGE = 24;
@@ -29,9 +30,12 @@
   function trouverNiveau(id) { return niveaux.filter(function (n) { return n.id === id; })[0]; }
   function trouverCarte(n, id) { return n.cartes.filter(function (c) { return c.id === id; })[0]; }
 
+  var ouverte = false; // la première mindmap, affichée à l’ouverture de la page, n’est pas comptée
   function choisir(idNiveau, idCarte) {
     niveau = trouverNiveau(idNiveau) || trouverNiveau("n1") || niveaux[0];
     carte = trouverCarte(niveau, idCarte) || niveau.cartes[0];
+    if (ouverte && window.suivi) window.suivi("mindmap-ouverte", { niveau: niveau.id, carte: carte.id });
+    ouverte = true;
     racine.querySelectorAll("[data-niveau]").forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-niveau") === niveau.id ? "true" : "false");
     });

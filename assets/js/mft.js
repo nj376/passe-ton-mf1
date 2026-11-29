@@ -27,6 +27,8 @@
 
   function choisirOnglet(bouton, sansHistorique) {
     var id = bouton.getAttribute("data-niv");
+    // Mesure d’audience : un choix du visiteur (pas l’ouverture depuis l’adresse), et seulement s’il change d’onglet.
+    if (!sansHistorique && bouton.getAttribute("aria-selected") !== "true" && window.suivi) window.suivi("mft-niveau", { niveau: id });
     onglets.forEach(function (b) {
       var actif = b === bouton;
       b.setAttribute("aria-selected", actif ? "true" : "false");
@@ -210,7 +212,7 @@
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-comparer]");
-    if (b) comparer(b.closest(".fiche"));
+    if (b) { comparer(b.closest(".fiche")); if (window.suivi) window.suivi("mft-comparer"); }
   });
 
   /* ---------- Recherche plein texte, chiffres compris ---------- */
@@ -271,7 +273,10 @@
       : trouves.length + (trouves.length > 1 ? " fiches trouvées" : " fiche trouvée") + " pour « " + brut + " »";
     zoneRes.hidden = false;
     racine.hidden = true;
+    // Mesure d’audience : une recherche comptée une seule fois par visite, jamais le texte tapé.
+    if (!rechercheComptee && window.suivi) { rechercheComptee = true; window.suivi("mft-recherche"); }
   }
+  var rechercheComptee = false;
   var minuterie = null;
   if (champ) {
     champ.addEventListener("input", function () {

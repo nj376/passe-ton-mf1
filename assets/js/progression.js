@@ -9,8 +9,10 @@
 
   /* ---------- Niveaux (onglets accessibles au clavier) ---------- */
   var niveaux = tous("[data-prog-niveau]");
-  function choisirNiveau(b, focaliser) {
+  function choisirNiveau(b, focaliser, parVisiteur) {
     var id = b.getAttribute("data-prog-niveau");
+    // Mesure d’audience : un choix du visiteur (pas l’ouverture depuis l’adresse), et seulement s’il change de niveau.
+    if (parVisiteur && b.getAttribute("aria-selected") !== "true" && window.suivi) window.suivi("progression-niveau", { niveau: id });
     niveaux.forEach(function (x) {
       var actif = x === b;
       x.setAttribute("aria-selected", actif ? "true" : "false");
@@ -23,7 +25,7 @@
     if (focaliser) b.focus();
   }
   niveaux.forEach(function (b, i) {
-    b.addEventListener("click", function () { choisirNiveau(b); });
+    b.addEventListener("click", function () { choisirNiveau(b, false, true); });
     b.addEventListener("keydown", function (e) {
       var j = null;
       if (e.key === "ArrowRight") j = (i + 1) % niveaux.length;
@@ -32,7 +34,7 @@
       else if (e.key === "End") j = niveaux.length - 1;
       if (j === null) return;
       e.preventDefault();
-      choisirNiveau(niveaux[j], true);
+      choisirNiveau(niveaux[j], true, true);
     });
   });
 
@@ -109,6 +111,13 @@
       b.setAttribute("aria-expanded", ouvrir ? "true" : "false");
       b.textContent = ouvrir ? "Réduire" : "Lire la suite";
     });
+  });
+
+  /* Mesure d’audience : passage au Storyboard (le niveau est celui du panneau). */
+  racine.addEventListener("click", function (e) {
+    var lien = e.target.closest('a[href*="/canvas/"]');
+    var panneau = lien && lien.closest("[data-prog-panneau]");
+    if (panneau && window.suivi) window.suivi("vers-storyboard", { niveau: panneau.getAttribute("data-prog-panneau") });
   });
 
   /* ---------- Adresse ---------- */

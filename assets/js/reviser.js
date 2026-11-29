@@ -112,6 +112,11 @@
     for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = t[i]; t[i] = t[j]; t[j] = x; }
     return t;
   }
+  /* Mesure d’audience (window.suivi, interface.js) : valeurs fixes uniquement. */
+  var reponsesSerie = 0;
+  function tranche(n, bornes, libelles) { for (var i = 0; i < bornes.length; i++) if (n <= bornes[i]) return libelles[i]; return libelles[bornes.length]; }
+  function suivre(nom, donnees) { if (window.suivi) window.suivi(nom, donnees); }
+
   function nouvelleSerie() {
     var liste = cartesDuNiveau();
     libre = false;
@@ -235,11 +240,17 @@
     etat.total = toutes.length;
     position++;
     enregistrer();
+    reponsesSerie++;
     afficherCarte();
+    if ($("[data-carte]").hidden) {
+      suivre("cartes-serie-finie", { niveau: etat.niveau, cartes: tranche(reponsesSerie, [10, 30], ["1 à 10", "11 à 30", "plus de 30"]) });
+      reponsesSerie = 0;
+    }
     var suite = $("[data-carte]").hidden ? $("[data-ajour] button:not([hidden])") : $("[data-retourner]");
     if (suite) suite.focus();
   }
   $("[data-ajour-libre]").addEventListener("click", function () {
+    reponsesSerie = 0;
     serieLibre();
     afficherCarte();
     $("[data-retourner]").focus();
@@ -256,6 +267,8 @@
   });
   $("[data-cartes-niveau]").addEventListener("change", function (e) {
     etat.niveau = e.target.value;
+    reponsesSerie = 0;
+    suivre("cartes-niveau", { niveau: etat.niveau });
     nouvelleSerie();
     afficherCarte();
   });
@@ -317,6 +330,7 @@
     clearInterval(recherche.minuterie);
     var secondes = Math.round((Date.now() - recherche.debut) / 1000);
     tic();
+    suivre("retrouver-fini", { trouvee: trouvee ? "oui" : "non", temps: secondes <= 60 ? "moins d’1 min" : secondes <= 180 ? "1 à 3 min" : "plus de 3 min" });
     var p = recherche.source;
     var o = ongletDe(p.c.niveau);
     $("[data-recherche-resultat]").textContent = trouvee
