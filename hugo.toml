@@ -39,6 +39,8 @@ enableRobotsTXT = true
   # Sources officielles
   mftUrl = "https://mft.ffessm.fr/pages/documents"
   cdsUrl = "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000025393884"
+  # Dépôt public du code (pied de page, lien « Code source »).
+  depotPublic = "https://github.com/nj376/passe-ton-mf1"
 
   # Sites des CTR, fenêtre « Vrais sujets d’examen »
   [[params.ctr]]

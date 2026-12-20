@@ -23,4 +23,4 @@ Toute utilisation commerciale nécessite une autorisation préalable : <https://
 - **Le Code du sport** : texte officiel, consultable sur Légifrance.
 - **Les polices IBM Plex** (`static/fonts/`) : SIL Open Font License, voir `static/fonts/OFL.txt`.
 - **La photo de l'auteur** (`static/images/phil-b.jpg`) : tous droits réservés.
-- **Le code** (gabarits, scripts, styles, configuration) : licence MIT, voir `LICENSE`.
+- **Le code** (gabarits, scripts, styles, configuration) : licence GNU AGPL v3 ou ultérieure, voir `LICENSE`.

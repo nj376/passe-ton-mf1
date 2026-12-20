@@ -3,7 +3,8 @@
     <span class="pied__mention">© 2026 - <a href="https://buschini.com">Philippe Buschini</a> - Site non affilié à la FFESSM.</span>
     {{- /* Version du site : fichier VERSION, augmenté d’un cran à chaque commit par outils/incrementer-version.sh. */}}
     {{- $version := os.ReadFile "VERSION" | strings.TrimSpace }}
-    <span class="pied__version">v.{{ $version }}</span>
+    {{- /* Lien vers le code source public (AGPL v3 ou ultérieure, article 13). */}}
+    <span class="pied__version">v.{{ $version }} · <a href="{{ site.Params.depotPublic }}">Code source</a></span>
     {{- if .Params.sourceCds }}
     <span>Sources : <a href="{{ site.Params.mftUrl }}">MFT (mft.ffessm.fr)</a> · <a href="{{ site.Params.cdsUrl }}">Code du sport (Légifrance)</a>, consultés en {{ site.Params.mftConsulte }}</span>
     {{- else }}

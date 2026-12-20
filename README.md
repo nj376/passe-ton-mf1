@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://passe-ton-mf1.com"><img src="https://img.shields.io/badge/site-passe--ton--mf1.com-18181b?style=flat-square" alt="Site web"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-18181b?style=flat-square" alt="Code sous licence MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-AGPL--3.0--or--later-18181b?style=flat-square" alt="Code sous licence GNU AGPL v3 ou ultérieure"></a>
   <a href="LICENCE-CONTENUS.md"><img src="https://img.shields.io/badge/contenus-CC%20BY--NC%204.0-18181b?style=flat-square" alt="Contenus sous licence CC BY-NC 4.0"></a>
   <img src="https://img.shields.io/badge/Hugo-0.166%20extended-18181b?style=flat-square&logo=hugo" alt="Hugo 0.166 extended">
   <img src="https://img.shields.io/badge/JS-sans%20biblioth%C3%A8que%20externe-18181b?style=flat-square" alt="Sans bibliothèque externe">
@@ -188,7 +188,7 @@ Le MF1 reste une aventure individuelle, mais rien n'oblige à galérer chacun da
 
 ## Licences
 
-- **Code** (gabarits, scripts, styles, configuration) : licence **MIT**, voir [`LICENSE`](LICENSE).
+- **Code** (gabarits, scripts, styles, configuration) : licence **GNU Affero General Public License, version 3 ou toute version ultérieure (AGPL-3.0-or-later)**, voir [`LICENSE`](LICENSE). Une version modifiée du code, y compris lorsqu'elle est seulement mise en ligne, doit publier son code source sous la même licence.
 - **Contenus pédagogiques** (textes, données, cartes, cartes mentales, images) : licence **Creative Commons BY-NC 4.0**, voir [`LICENCE-CONTENUS.md`](LICENCE-CONTENUS.md).
 - Les extraits du **MFT** restent la propriété de la **FFESSM**. Les polices **IBM Plex** sont sous licence SIL Open Font License (`static/fonts/OFL.txt`).
 
